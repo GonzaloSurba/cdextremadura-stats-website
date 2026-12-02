@@ -14,6 +14,7 @@ import { BsCalendar3, BsPersonBadge, BsGraphUp, BsChevronRight } from "react-ico
 import { NavLink, Link } from 'react-router-dom';
 import StatCard from '../components/StatsCard';
 import LogrosCard from '../components/LogrosCard';
+import EscudoEquipo from '../components/EscudoEquipo';
 import VerPartido from '../components/VerPartido';
 import FotoJugador from '../components/FotoJugador';
 import { Helmet } from 'react-helmet-async';
@@ -185,10 +186,15 @@ const Home = () => {
                                                     </span>
                                                 </div>
                                                 <div className="flex flex-col md:flex-row items-center justify-around gap-md">
-                                                    <div className="text-center w-3/4 md:w-1/3">
-                                                        <div className="font-display-xl text-xl uppercase">
-                                                            {p.equipo_local_rel.nombre_corto}
-                                                        </div>
+                                                    <div className="flex flex-col items-center justify-center gap-2.5 w-3/4 md:w-1/3">
+                                                        <EscudoEquipo 
+                                                            equipo_nombre={p.equipo_local_rel.nombre}
+                                                            ruta_escudo={p.equipo_local_rel.ruta_escudo}
+                                                            size={12}
+                                                        />
+                                                        <span className="font-display-xl text-sm text-center uppercase">
+                                                            {p.equipo_local_rel.nombre_corto || p.equipo_local_rel.nombre}
+                                                        </span>
                                                     </div>
                                                     <div className="text-4xl font-display-xl text-secondary px-md text-nowrap">
                                                         {p.goles_local}
@@ -197,10 +203,15 @@ const Home = () => {
                                                         {p.penaltis_visitantes !== null && `(${p.penaltis_visitantes}) `}
                                                         {p.goles_visitante}
                                                     </div>
-                                                    <div className="text-center w-3/4 md:w-1/3">
-                                                        <div className="font-display-xl text-xl uppercase">
-                                                            {p.equipo_visitante_rel.nombre_corto}
-                                                        </div>
+                                                    <div className="flex flex-col items-center justify-center gap-2.5 w-3/4 md:w-1/3">
+                                                        <EscudoEquipo 
+                                                            equipo_nombre={p.equipo_visitante_rel.nombre}
+                                                            ruta_escudo={p.equipo_visitante_rel.ruta_escudo}
+                                                            size={12}
+                                                        />
+                                                        <span className="font-display-xl text-sm text-center uppercase">
+                                                            {p.equipo_visitante_rel.nombre_corto || p.equipo_visitante_rel.nombre}
+                                                        </span>
                                                     </div>
                                                 </div>
                                                 <div className='text-center'>

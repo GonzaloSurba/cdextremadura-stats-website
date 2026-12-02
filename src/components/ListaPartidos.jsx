@@ -7,6 +7,7 @@
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  */
+import EscudoEquipo from "./EscudoEquipo";
 import VerPartido from "./VerPartido";
 
 function obtenerNombreRonda(jornadaNum, competicionTemporadaRel) {
@@ -63,10 +64,15 @@ export default function ListaPartidos({ partidos }) {
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-md">
                             {partidosPorJornada[jornada].map(p => (
-                                <div key={p.id} className="bg-surface border border-outline-variant rounded-2xl p-md flex items-center justify-between hover:border-primary/50 transition-colors">
-                                    <div className="text-center flex-1 font-bold text-sm">{p.equipo_local_rel.nombre_corto || p.equipo_local_rel.nombre}</div>
+                                <div key={p.id} className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 md:gap-4 bg-surface border border-outline-variant rounded-2xl p-md hover:border-primary/50 transition-colors">
+                                    <div className="flex min-w-0 flex-col-reverse md:flex-row items-center justify-center gap-1 text-center md:justify-end md:gap-2.5 md:text-right">
+                                        <span className="font-bold text-xs md:truncate md:text-sm">
+                                            {p.equipo_local_rel.nombre_corto || p.equipo_local_rel.nombre}
+                                        </span>
+                                        <EscudoEquipo equipo_nombre={p.equipo_local_rel.nombre} ruta_escudo={p.equipo_local_rel.ruta_escudo} />
+                                    </div>
                                     <div className="flex flex-col items-center gap-xs px-md">
-                                        <div className="bg-secondary text-white font-display-xl px-md py-xs rounded-lg text-xl tracking-tighter">
+                                        <div className="whitespace-nowrap bg-secondary text-white font-display-xl px-md py-xs rounded-lg text-xl tracking-tighter">
                                             {p.goles_local}
                                             {p.penaltis_local != null && ` (${p.penaltis_local})`}
                                             {' - '}
@@ -75,7 +81,12 @@ export default function ListaPartidos({ partidos }) {
                                         </div>
                                         {(p.equipo_local === 1 || p.equipo_visitante === 1) && <VerPartido partido_id={p.id} />}
                                     </div>
-                                    <div className="text-center flex-1 font-bold text-sm">{p.equipo_visitante_rel.nombre_corto || p.equipo_visitante_rel.nombre}</div>
+                                    <div className="flex min-w-0 flex-col md:flex-row items-center justify-center gap-1 text-center md:justify-start md:gap-2.5 md:text-left">
+                                        <EscudoEquipo equipo_nombre={p.equipo_visitante_rel.nombre} ruta_escudo={p.equipo_visitante_rel.ruta_escudo} />
+                                        <span className="font-bold text-xs md:truncate md:text-sm">
+                                            {p.equipo_visitante_rel.nombre_corto || p.equipo_visitante_rel.nombre}
+                                        </span>
+                                    </div>
                                 </div>
                             ))}
                         </div>

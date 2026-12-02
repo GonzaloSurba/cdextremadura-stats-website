@@ -43,6 +43,7 @@ class ClasificacionEquipo(BaseModel):
     equipo_nombre: str
     abreviacion: str
     nombre_corto: str
+    ruta_escudo: str | None
     pj: int
     pg: int
     pe: int
@@ -112,13 +113,14 @@ def get_clasificacion(
 
     tabla: dict[int, dict] = {}
 
-    def init_equipo(equipo_id: int, nombre: str, abreviacion: str, nombre_corto: str):
+    def init_equipo(equipo_id: int, nombre: str, abreviacion: str, nombre_corto: str, ruta_escudo: str | None):
         if equipo_id not in tabla:
             tabla[equipo_id] = {
                 "equipo_id": equipo_id,
                 "equipo_nombre": nombre,
                 "abreviacion": abreviacion,
                 "nombre_corto": nombre_corto,
+                "ruta_escudo": ruta_escudo,
                 "pj": 0,
                 "pg": 0,
                 "pe": 0,
@@ -133,12 +135,14 @@ def get_clasificacion(
             p.equipo_local_rel.nombre,
             p.equipo_local_rel.abreviacion,
             p.equipo_local_rel.nombre_corto or p.equipo_local_rel.nombre,
+            p.equipo_local_rel.ruta_escudo,
         )
         init_equipo(
             p.equipo_visitante,
             p.equipo_visitante_rel.nombre,
             p.equipo_visitante_rel.abreviacion,
             p.equipo_visitante_rel.nombre_corto or p.equipo_visitante_rel.nombre,
+            p.equipo_visitante_rel.ruta_escudo,
         )
 
         gl = p.goles_local if p.goles_local is not None else 0

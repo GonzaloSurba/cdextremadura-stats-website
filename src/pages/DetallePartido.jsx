@@ -12,6 +12,8 @@ import { useEffect, useState } from 'react';
 import { equiposApi, partidosApi } from '../services/api';
 import { eventoTipo, formatearFecha } from '../services/utils';
 import Loader from '../components/Loader/Loader';
+import EscudoEquipo from '../components/EscudoEquipo';
+import StadiumBuild from '../components/Icons/StadiumBuild';
 import EventIcon from '../components/EventIcon';
 import Assist from '../components/Icons/Assist';
 import PenaltiGol from '../components/Icons/PenaltiGol';
@@ -202,7 +204,12 @@ export default function DetallePartido() {
                                         {`${nombreLocal} vs ${nombreVisitante} – ${partido.competicion}, Jornada ${partido.jornada}`}
                                     </h1>
                                     <div className="flex flex-col md:flex-row items-center justify-around gap-md md:gap-0">
-                                        <div className="flex-1 w-full md:w-auto">
+                                        <div className="flex-1 w-full md:w-auto flex flex-col items-center justify-center gap-2.5">
+                                            <EscudoEquipo 
+                                                equipo_nombre={equipos.local.nombre}
+                                                ruta_escudo={equipos.local.ruta_escudo}
+                                                size={22}
+                                            />
                                             <h2 className="text-2xl font-bold">{nombreLocal}</h2>
                                         </div>
                                         <div className="flex flex-col items-center px-lg my-sm md:my-0 min-w-35">
@@ -218,13 +225,21 @@ export default function DetallePartido() {
                                                 {partido.estado}
                                             </span>
                                         </div>
-                                        <div className="flex-1 w-full md:w-auto">
+                                        <div className="flex-1 w-full md:w-auto flex flex-col items-center justify-center gap-2.5">
+                                            <EscudoEquipo 
+                                                equipo_nombre={equipos.visitante.nombre}
+                                                ruta_escudo={equipos.visitante.ruta_escudo}
+                                                size={22}
+                                            />
                                             <h2 className="text-2xl font-bold">{nombreVisitante}</h2>
                                         </div>
                                     </div>
                                     <div className="mt-lg pt-lg border-t border-white/10 text-sm opacity-90">
                                         <p>{`${fechaTexto} - ${horaTexto}`}</p>
-                                        <p className="font-bold">{estadio}</p>
+                                        <div className="flex items-center justify-center gap-2 mt-2">
+                                            <StadiumBuild />
+                                            <span className="font-bold">{estadio}</span>
+                                        </div>
                                     </div>
                                 </header>
 

@@ -7,17 +7,24 @@
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  */
+import EscudoEquipo from "./EscudoEquipo";
+
 function CampoFila({ children, className }) {
     return (
         <td className={`p-lg ${className}`}>{children}</td>
     )
 }
 
-function FilaEquipoClasificacion({ index, nombre_corto, pj, pg, pe, pp, gf, gc, dg, pts }) {
+function FilaEquipoClasificacion({ index, equipo_nombre, ruta_escudo, nombre_corto, pj, pg, pe, pp, gf, gc, dg, pts }) {
     return (
         <tr className={`border-t border-outline-variant ${index === 0 ? 'bg-yellow-300/5' : 'bg-primary/5'}`}>
             <CampoFila className={"font-bold"}>{index + 1}</CampoFila>
-            <CampoFila className={"font-bold"}>{nombre_corto}</CampoFila>
+            <CampoFila className={"font-bold"}>
+                <div className="flex items-center gap-2">
+                    <EscudoEquipo equipo_nombre={equipo_nombre} ruta_escudo={ruta_escudo} />
+                    <span className="truncate">{nombre_corto}</span>
+                </div>
+            </CampoFila>
             <CampoFila>{pj}</CampoFila>
             <CampoFila>{pg}</CampoFila>
             <CampoFila>{pe}</CampoFila>

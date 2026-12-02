@@ -22,6 +22,28 @@ export default function Contacto() {
         { name: "Web oficial del club", url: "https://cdextremadura.es" },
     ];
 
+    const fuentesEscudos = [
+        { name: "Escudos de fútbol y equipaciones", url: "https://www.escudosdefutbolyequipaciones.com/categorias&Espa%C3%B1a" },
+        { name: "Football Logos", url: "https://football-logos.cc/" },
+        { name: "Wikipedia en inglés", url: "https://en.wikipedia.org/" },
+        { name: "Escudo genérico", url: "https://es.wikipedia.org/wiki/Archivo:Escudo_vac%C3%ADo.png" },
+    ]
+
+    const fuentesEscudosDeWebsDeClubes = [
+        { name: "A. D. Hispanolusa", url: "https://x.com/adhispanolusa" },
+        { name: "A. D. Llerenense", url: "https://x.com/adllerenenseof/status/1964259999003132215" },
+        { name: "A. F. Hernando de Soto", url: "https://x.com/_Hernandodesoto" },
+        { name: "Arenas Club", url: "https://arenasclub.com/" },
+        { name: "Arroyo C. P.", url: "https://arroyocp.es/" },
+        { name: "C. P. Cacereño", url: "https://cpcacereno.com/escudo/" },
+        { name: "E. F. Puebla de la Calzada", url: "https://pueblaef.es/" },
+        { name: "Las Rozas C. F.", url: "https://www.lasrozascf.com/" },
+        { name: "Olivenza F. C. (Web del C. P. Cacereño)", url: "https://cpcacereno.com/equipo/olivenza-f-c/" },
+        { name: "U. D. Bienvenida", url: "https://x.com/UD_Bienvenida" },
+        { name: "U. D. Logroñés", url: "https://www.udlogrones.com/es" },
+        { name: "U. P. Segureña", url: "https://x.com/UPSegurena/status/1945239452542017630?a=nM2w6Z7yBqBO0d70LzU" },
+    ]
+
     return (
         <>
             <Helmet>
@@ -103,7 +125,7 @@ export default function Contacto() {
                     <p className="text-on-surface-variant mb-md">
                         Este proyecto se nutre de datos recopilados de las siguientes fuentes públicas:
                     </p>
-                    <div className="flex flex-wrap gap-sm">
+                    <div className="flex flex-wrap gap-sm mb-md">
                         {fuentes.map((fuente) => (
                             <a
                                 key={fuente.name}
@@ -116,6 +138,48 @@ export default function Contacto() {
                             </a>
                         ))}
                     </div>
+                    <p className="text-on-surface-variant mb-md">
+                        Todos los escudos, logotipos y marcas de clubes de fútbol mostrados en este sitio web son propiedad
+                        exclusiva de sus respectivas entidades y están protegidos por las leyes de propiedad intelectual.
+                        Su uso en esta página tiene fines estrictamente informativos e identificativos, sin que ello implique afiliación,
+                        patrocinio ni respaldo oficial por parte de dichos clubes.
+                        Los escudos utilizados por este sitio web provienen de las siguientes fuentes:
+                    </p>
+                    <div className="flex flex-wrap gap-sm mb-md">
+                        {fuentesEscudos.map((fuente) => (
+                            <a
+                                key={fuente.name}
+                                href={fuente.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-md py-xs bg-surface-variant/30 border border-outline-variant rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary text-sm font-medium hover:bg-primary hover:text-white transition-all"
+                            >
+                                {fuente.name}
+                            </a>
+                        ))}
+                    </div>
+                    <p className="text-on-surface-variant mb-md">
+                        Además, los escudos de los siguientes equipos están obtenidos directamente de sus respectivas webs o redes sociales oficiales:
+                    </p>
+                    <div className="flex flex-wrap gap-sm mb-md">
+                        {fuentesEscudosDeWebsDeClubes.map((fuente) => (
+                            <a
+                                key={fuente.name}
+                                href={fuente.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-md py-xs bg-surface-variant/30 border border-outline-variant rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary text-sm font-medium hover:bg-primary hover:text-white transition-all"
+                            >
+                                {fuente.name}
+                            </a>
+                        ))}
+                    </div>
+                    <p className="text-on-surface-variant mb-md">
+                        Los vectores e iconos utilizados provienen
+                        de <a className="text-primary" href="https://www.svgrepo.com" target="_blank">SVG Repo</a>.
+                        Puedes ver más información sobre las licencias de los gráficos vectoriales utilizados
+                        pulsando <a className="text-primary" href="https://github.com/GonzaloSurba/cdextremadura-stats-website/tree/main/src/components/Icons" target="_blank">aquí</a>.
+                    </p>
                 </section>
 
                 <section className="grid grid-cols-1 md:grid-cols-2 gap-lg">
