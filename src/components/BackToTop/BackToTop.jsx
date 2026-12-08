@@ -8,6 +8,7 @@
  * (at your option) any later version.
  */
 import { useState, useEffect } from "react";
+import { FaChevronUp } from "react-icons/fa6";
 import "./BackToTop.css";
 
 export default function BackToTop({ threshold = 300 }) {
@@ -28,12 +29,12 @@ export default function BackToTop({ threshold = 300 }) {
     return (
         <button
             type="button"
-            className={`back-to-top ${visible ? "show" : ""} bg-secondary text-white rounded-lg hover:bg-primary`}
+            className={`back-to-top ${visible ? "show" : ""} flex items-center justify-center bg-secondary text-white rounded-lg hover:bg-primary`}
             onClick={scrollToTop}
             aria-label="Volver arriba"
             tabIndex={visible ? 0 : -1}
         >
-            ↑
+            <FaChevronUp size="1.5rem" aria-hidden="true" />
         </button>
     );
 }
