@@ -47,6 +47,11 @@ export default function ListaPartidos({ partidos }) {
 
     const jornadasOrdenadas = Object.keys(partidosPorJornada).sort((a, b) => Number(a) - Number(b));
 
+    const estadoPartidoTexto = {
+        aplazado: "Aplz.",
+        suspendido: "Susp."
+    }
+
     return (
         <div className="space-y-12">
             {jornadasOrdenadas.map(jornada => {
@@ -73,11 +78,17 @@ export default function ListaPartidos({ partidos }) {
                                     </div>
                                     <div className="flex flex-col items-center gap-xs px-md">
                                         <div className="whitespace-nowrap bg-secondary text-white font-display-xl px-md py-xs rounded-lg text-xl tracking-tighter">
-                                            {p.goles_local}
-                                            {p.penaltis_local != null && ` (${p.penaltis_local})`}
-                                            {' - '}
-                                            {p.penaltis_visitantes != null && `(${p.penaltis_visitantes}) `}
-                                            {p.goles_visitante}
+                                            {p.estado === "jugado" ? (
+                                                <>
+                                                    {p.goles_local}
+                                                    {p.penaltis_local != null && ` (${p.penaltis_local})`}
+                                                    {' - '}
+                                                    {p.penaltis_visitantes != null && `(${p.penaltis_visitantes}) `}
+                                                    {p.goles_visitante}
+                                                </>
+                                            ) : (
+                                                <span title={p.estado} aria-label={p.estado}>{estadoPartidoTexto[p.estado]}</span>
+                                            )}
                                         </div>
                                         {(p.equipo_local === 1 || p.equipo_visitante === 1) && <VerPartido partido_id={p.id} />}
                                     </div>
