@@ -18,7 +18,7 @@ from datetime import datetime
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, ConfigDict, Field, computed_field
-from sqlalchemy import extract, or_
+from sqlalchemy import and_, extract, or_
 from sqlalchemy.orm import Session, joinedload
 
 from app.core.deps import get_current_user_id
@@ -84,6 +84,23 @@ class PartidoUpdate(BaseModel):
     penaltis_local: int | None = None
     penaltis_visitantes: int | None = None
 
+class PartidoPreviewOut(PartidoBase):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    equipo_local_rel: EquipoOut | None = None
+    equipo_visitante_rel: EquipoOut | None = None
+    entrenador_local_rel: EntrenadorOut | None = None
+    entrenador_visitante_rel: EntrenadorOut | None = None
+    competicion_temporada_rel: CompeticionTemporadaOut | None = None
+
+    @computed_field  # type: ignore[prop-decorator]
+    @property
+    def competicion(self) -> str | None:
+        rel = self.competicion_temporada_rel
+        if rel and rel.competicion_rel:
+            return rel.competicion_rel.nombre
+        return None
 
 class PartidoOut(PartidoBase):
     model_config = ConfigDict(from_attributes=True)
@@ -175,7 +192,7 @@ def obtener_partidos_hoy_historicos(db: Session = Depends(get_db)):
     dia_actual = hoy.day
     mes_actual = hoy.month
 
-    # 1. Obtenemos el ID del equipo principal (por ejemplo, Extremadura)
+    # 1. Obtenemos el ID del equipo principal (C. D. Extremadura)
     equipo_principal = db.query(Equipo).filter(Equipo.equipo_principal).first()
 
     if not equipo_principal:
@@ -210,6 +227,47 @@ def obtener_partidos_hoy_historicos(db: Session = Depends(get_db)):
 
     return partidos
 
+@router.get("/rivales/{id_equipo_rival}", response_model=list[PartidoPreviewOut])
+def obtener_partidos_contra_rival(id_equipo_rival: int, db: Session = Depends(get_db)):
+    """
+    Devuelve todos los partidos jugados contra un mismo rival.
+    """
+    # 1. Obtenemos el ID del equipo principal
+    equipo_principal = db.query(Equipo).filter(Equipo.equipo_principal).first()
+
+    if not equipo_principal:
+        raise HTTPException(
+            status_code=404,
+            detail="No se ha configurado ningún equipo como 'equipo_principal' en la base de datos.",
+        )
+
+    # 2. Buscamos los partidos filtrando por los equipos
+    partidos = (
+        db.query(Partido)
+        .options(
+            joinedload(Partido.equipo_local_rel),
+            joinedload(Partido.equipo_visitante_rel),
+            joinedload(Partido.competicion_temporada_rel),
+        )
+        .filter(
+            # Filtrado equipo principal y rival elegido
+            or_(
+                and_(
+                    Partido.equipo_local == equipo_principal.id,
+                    Partido.equipo_visitante == id_equipo_rival,
+                ),
+                and_(
+                    Partido.equipo_visitante == equipo_principal.id,
+                    Partido.equipo_local == id_equipo_rival,
+                ),
+            ),
+        )
+        # Ordenamos del más reciente al más antiguo
+        .order_by(Partido.fecha.desc())
+        .all()
+    )
+
+    return partidos
 
 @router.post("/", response_model=PartidoOut, status_code=status.HTTP_201_CREATED)
 def create_partido(

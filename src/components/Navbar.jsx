@@ -56,6 +56,7 @@ export default function Navbar() {
                         <NavLink to="/temporadas" className={linkClass}>Temporadas</NavLink>
                         <NavLink to="/jugadores" className={linkClass}>Jugadores</NavLink>
                         <NavLink to="/entrenadores" className={linkClass}>Entrenadores</NavLink>
+                        <NavLink to="/rivales" className={linkClass}>Rivales</NavLink>
                         <NavLink to="/palmares" className={linkClass}>Palmarés</NavLink>
                         <NavLink to="/contacto" className={linkClass}>Contacto</NavLink>
                     </div>
@@ -93,8 +94,7 @@ export default function Navbar() {
 
             {/* Panel de Enlaces */}
             <div
-                className={`fixed top-0 right-0 h-full w-70 bg-surface z-50 p-xl flex flex-col justify-between shadow-2xl transition-transform duration-300 ease-in-out md:hidden ${menuAbierto ? 'translate-x-0' : 'translate-x-full'
-                    }`}
+                className={`fixed top-0 right-0 h-full w-70 bg-surface z-50 p-xl flex flex-col justify-between shadow-2xl transition-transform duration-300 ease-in-out md:hidden ${menuAbierto ? 'translate-x-0' : 'translate-x-full'}`}
             >
                 {/* Cabecera del Panel Lateral */}
                 <div>
@@ -114,6 +114,7 @@ export default function Navbar() {
                         <NavLink to="/temporadas" className={linkClass}>Temporadas</NavLink>
                         <NavLink to="/jugadores" className={linkClass}>Jugadores</NavLink>
                         <NavLink to="/entrenadores" className={linkClass}>Entrenadores</NavLink>
+                        <NavLink to="/rivales" className={linkClass}>Rivales</NavLink>
                         <NavLink to="/palmares" className={linkClass}>Palmarés</NavLink>
                         <NavLink to="/contacto" className={linkClass}>Contacto</NavLink>
                     </div>

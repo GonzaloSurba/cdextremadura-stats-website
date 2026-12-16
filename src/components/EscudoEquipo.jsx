@@ -19,6 +19,7 @@ export default function EscudoEquipo({ equipo_nombre, ruta_escudo, size = 8 }) {
                 height: `calc(var(--spacing) * ${size})`,
             }}
             className="shrink-0 object-contain"
+            loading="lazy"
             onError={(e) => {
                 e.currentTarget.onerror = null;
                 e.currentTarget.src = sinEscudo;

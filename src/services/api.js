@@ -69,6 +69,9 @@ export const partidosApi = {
 
     getEfemerides: () => 
         request('/partidos/efemerides/hoy'),
+
+    getPartidosRival: (idRival) =>
+        request(`/partidos/rivales/${idRival}`),
 }
 
 // ── Goles ─────────────────────────────────────────────────────────────────────
@@ -104,6 +107,9 @@ export const equiposApi = {
 
     get: (id) =>
         request(`/equipos/${id}`),
+
+    getPorNombre: (nombre) =>
+        request(`/equipos/buscar?nombre=${encodeURIComponent(nombre)}`),
 }
 
 export const jugadoresApi = {

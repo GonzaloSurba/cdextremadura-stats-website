@@ -7,3 +7,4 @@ pyjwt==2.15.1
 slowapi==0.1.10
 SQLAlchemy==2.1.9
 uvicorn==0.55.0
+rapidfuzz==3.14.7
