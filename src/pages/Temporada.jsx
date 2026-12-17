@@ -295,7 +295,7 @@ export default function Temporada() {
                             {/* CONTENIDO PRINCIPAL */}
                             <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
                                 {tabEfectivo === "clasificacion" && tipoCompeticion === "liga" ? (
-                                    <TablaClasificacion clasificacion={clasificacion} />
+                                    <TablaClasificacion clasificacion={clasificacion} competicionObj={competicionObj} />
                                 ) : tabEfectivo === "partidos" ? (
                                     <ListaPartidos partidos={partidos} />
                                 ) : tabEfectivo === "stats" && (

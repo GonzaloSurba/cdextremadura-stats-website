@@ -132,6 +132,11 @@ class CompeticionTemporada(Base):
     grupo: Mapped[int | None]
     ascenso: Mapped[bool | None] = mapped_column(default=None)
     descenso: Mapped[bool | None] = mapped_column(default=None)
+    puestos_ascenso_directo: Mapped[int | None] = mapped_column(default=None)
+    puestos_po_ascenso_campeones: Mapped[int | None] = mapped_column(default=None)
+    puestos_po_ascenso: Mapped[int | None] = mapped_column(default=None)
+    puestos_po_descenso: Mapped[int | None] = mapped_column(default=None)
+    puestos_descenso_directo: Mapped[int | None] = mapped_column(default=None)
 
     competicion_rel: Mapped["Competicion"] = relationship(back_populates="ediciones")
     temporada_rel: Mapped["Temporada"] = relationship(

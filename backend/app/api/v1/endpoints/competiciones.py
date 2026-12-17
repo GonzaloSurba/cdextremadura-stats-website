@@ -67,6 +67,11 @@ class CompeticionTemporadaOut(BaseModel):
     grupo: int | None = None
     ascenso: bool | None = None
     descenso: bool | None = None
+    puestos_ascenso_directo: int | None = None
+    puestos_po_ascenso_campeones: int | None = None
+    puestos_po_ascenso: int | None = None
+    puestos_po_descenso: int | None = None
+    puestos_descenso_directo: int | None = None
     competicion_rel: CompeticionOut | None = None
     temporada_rel: TemporadaOut | None = None
 
@@ -104,6 +109,11 @@ def list_competicion_temporada(
             num_equipos=ct.num_equipos,
             ascenso=ct.ascenso,
             descenso=ct.descenso,
+            puestos_ascenso_directo=ct.puestos_ascenso_directo,
+            puestos_po_ascenso_campeones=ct.puestos_po_ascenso_campeones,
+            puestos_po_ascenso=ct.puestos_po_ascenso,
+            puestos_po_descenso=ct.puestos_po_descenso,
+            puestos_descenso_directo=ct.puestos_descenso_directo,
             competicion_rel=CompeticionOut.model_validate(ct.competicion_rel),
             temporada_rel=TemporadaOut.model_validate(ct.temporada_rel),
         )
